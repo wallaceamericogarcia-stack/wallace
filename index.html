@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedFlow - Gestão e Produtividade para Médicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- VARIÁVEIS DE DESIGN --- */
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --secondary: #0d9488;
+      --dark: #0f172a;
+      --gray-dark: #334155;
+      --gray-light: #f8fafc;
+      --gray-border: #e2e8f0;
+      --white: #ffffff;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --radius: 12px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    }
+
+    /* --- RESET & BASE --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--gray-light);
+      color: var(--gray-dark);
+      line-height: 1.6;
+    }
+
+    /* --- NA VEGAÇÃO --- */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--gray-border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-dark);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: #f0f9ff;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      padding: 4rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: #64748b;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    /* --- SIMULADOR DE APP (PROTÓTIPO) --- */
+    .app-preview {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--gray-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .app-header {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      background-color: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .app-body {
+      padding: 20px;
+    }
+
+    .widget-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    /* Formulario de Adicionar Tarefa */
+    .task-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .input-field {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-border);
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* Lista de Tarefas do Protótipo */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background-color: var(--gray-light);
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .task-item.urgent {
+      border-left-color: var(--danger);
+    }
+
+    .task-item.warning {
+      border-left-color: var(--warning);
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .badge-urgent { background: #fee2e2; color: var(--danger); }
+    .badge-warning { background: #fef3c7; color: var(--warning); }
+    .badge-success { background: #d1fae5; color: var(--success); }
+
+    /* --- SEÇÃO DE RECURSOS --- */
+    .features-section {
+      background-color: var(--white);
+      padding: 5rem 5%;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--dark);
+    }
+
+    .features-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      padding: 25px;
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-border);
+      background-color: var(--white);
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    /* --- RODAPÉ --- */
+    footer {
+      background-color: var(--dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NA VEGAÇÃO -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon">✚</div>
+      <span>MedFlow</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#demo">Demonstração</a></li>
+      <li><a href="#tecnologias">Tecnologias</a></li>
+    </ul>
+    <button class="btn btn-primary">Entrar no Sistema</button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Organize sua rotina médica sem complicação.</h1>
+      <p>O MedFlow centraliza seus plantões, laudos, tarefas clínicas e métricas de produtividade em um só lugar seguro.</p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary">Testar Protótipo</a>
+        <a href="#recursos" class="btn btn-outline">Ver Recursos</a>
+      </div>
+    </div>
+
+    <!-- PROTÓTIPO INTERATIVO/VISUAL DA TELA -->
+    <div class="app-preview" id="demo">
+      <div class="app-header">
+        <div class="app-user-info">
+          <div class="avatar">M</div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.95rem;">Dra. Mariana Silva</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">CRM: 12345-SP</div>
+          </div>
+        </div>
+        <span class="badge badge-success">Plantão Ativo</span>
+      </div>
+
+      <div class="app-body">
+        <div class="widget-title">Nova Tarefa / Lembrete</div>
+        <form class="task-form" onsubmit="event.preventDefault();">
+          <input type="text" class="input-field" placeholder="Ex: Evoluir prontuário do leito 4...">
+          <button class="btn btn-primary" type="button">+</button>
+        </form>
+
+        <div class="widget-title">Pendências Prioritárias</div>
+        <ul class="task-list">
+          <li class="task-item urgent">
+            <div class="task-info">
+              <input type="checkbox">
+              <span>Evoluir Prontuários UTI</span>
+            </div>
+            <span class="badge badge-urgent">Urgente</span>
+          </li>
+          <li class="task-item warning">
+            <div class="task-info">
+              <input type="checkbox">
+              <span>Revisar Laudos de Tomografia</span>
+            </div>
+            <span class="badge badge-warning">Médio</span>
+          </li>
+          <li class="task-item">
+            <div class="task-info">
+              <input type="checkbox" checked>
+              <span style="text-decoration: line-through; color: #94a3b8;">Conferir escala de plantão - Dezembro</span>
+            </div>
+            <span class="badge badge-success">Concluído</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS DO SISTEMA -->
+  <section class="features-section" id="recursos">
+    <div class="section-title">
+      <h2>Tudo o que você precisa no dia a dia médico</h2>
+      <p style="color: #64748b;">Desenhado para economizar tempo e focar no atendimento ao paciente.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📋</span>
+        <h3>Gestão de Tarefas</h3>
+        <p>Crie e organize pendências clínicas por ordem de prioridade, alertas de pós-operatório e prescrições.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">📅</span>
+        <h3>Calendário & Lembretes</h3>
+        <p>Sincronize sua escala de plantões e receba notificações push antes de cada turno ou compromisso.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Relatórios & Planilhas</h3>
+        <p>Acompanhe horas trabalhadas, repasses financeiros e exporte relatórios consolidados em PDF.</p>
+      </div>
+
+      <div class="feature-card" id="tecnologias">
+        <span class="feature-icon">🔒</span>
+        <h3>Segurança LGPD</h3>
+        <p>Arquitetura em nuvem segura com criptografia end-to-end para proteção de dados sensíveis de pacientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>&copy; 2026 MedFlow - Sistema de Gestão Médica. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
